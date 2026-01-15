@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}La Carte{% endblock %}
+
+{% block body %}
+    <section id="lacarte">
+    <h1>La carte des pizzas</h1>
+        
+        {% for pizza in pizzas %}
+            <div class="pizza container">
+                <h2> {{ pizza.name }} </h2>
+                <h3> {{ pizza.secretIngredient }} </h3>
+                <a href="{{ path('update_pizza',{'id' : pizza.id})}}">Modifier</a>
+                <form method="POST" onsubmit="return confirm('Confirmer la suppresion?')" action="{{ path('delete_pizza', {'id' : pizza.id})}}">
+                    <input type="hidden" name="_method" value="delete">
+                    <input type="hidden" name="_token" value="{{csrf_token("SUP" ~ pizza.id)}}">
+                    <input type="submit" id="delete" value="Supprimer">
+                </form>
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}

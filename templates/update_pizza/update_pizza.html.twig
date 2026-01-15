@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}UpdateController{% endblock %}
+
+{% block body %}
+<section id="pizzabuilder">
+<div class="pizzaform container">
+{{ form_start(pizzaform) }}
+    {{ form_widget(pizzaform)}}
+    <div class="formbtn">
+        <button class="btn" type="submit">Modifier</button>
+    </div>
+{{ form_end(pizzaform) }}
+</div>
+</section>
+{% endblock %}

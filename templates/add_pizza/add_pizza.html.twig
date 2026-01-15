@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une pizza{% endblock %}
+
+{% block body %}
+<section id="pizzabuilder">
+<div class="pizzaform container">
+{{ form_start(pizzaform) }}
+    {{ form_widget(pizzaform)}}
+    <div class="formbtn">
+        <button class="btn" type="submit">Créer</button>
+    </div>
+{{ form_end(pizzaform) }}
+</div>
+</section>
+{% endblock %}
