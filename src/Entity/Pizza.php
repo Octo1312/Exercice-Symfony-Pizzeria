@@ -19,6 +19,9 @@ class Pizza
     #[ORM\Column(length: 255)]
     private ?string $secret_ingredient = null;
 
+    #[ORM\ManyToOne(inversedBy: 'pizzas')]
+    private ?Pates $pates = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -44,6 +47,18 @@ class Pizza
     public function setSecretIngredient(string $secret_ingredient): static
     {
         $this->secret_ingredient = $secret_ingredient;
+
+        return $this;
+    }
+
+    public function getPates(): ?Pates
+    {
+        return $this->pates;
+    }
+
+    public function setPates(?Pates $pates): static
+    {
+        $this->pates = $pates;
 
         return $this;
     }

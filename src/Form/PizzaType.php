@@ -18,6 +18,9 @@ class PizzaType extends AbstractType
             ])
             ->add('secretIngredient', TextType::class, [
                 'label' => 'Ingrédient secret'
+            ])
+            ->add('pates', TextType::class, [
+                'label' => 'Choix de la pate (Fine/Épaisse/Mixte)'
             ]);
     }
 
