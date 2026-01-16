@@ -2,7 +2,12 @@
 
 namespace App\Form;
 
+use App\Entity\Ingredients;
+use App\Entity\Pates;
 use App\Entity\Pizza;
+use Dom\Entity;
+use PhpParser\Node\Name;
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
@@ -19,8 +24,18 @@ class PizzaType extends AbstractType
             ->add('secretIngredient', TextType::class, [
                 'label' => 'Ingrédient secret'
             ])
-            ->add('pates', TextType::class, [
-                'label' => 'Choix de la pate (Fine/Épaisse/Mixte)'
+            ->add('Pates', EntityType::class, [
+                'class' => Pates::class,
+                'choice_label' => 'name',
+                'multiple' => false,
+                'expanded' => false,
+            ])
+            ->add('Ingredients', EntityType::class, [
+                'class' => Ingredients::class,
+                'choice_label' => 'ingredient',
+                'multiple' => true,
+                'expanded' => true,
+                'label' => 'Ingrédients'
             ]);
     }
 

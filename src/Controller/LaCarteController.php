@@ -12,7 +12,7 @@ final class LaCarteController extends AbstractController
     #[Route('/', name: 'la_carte')]
     public function index(PizzaRepository $repository): Response
     {
-        $pizzas = $repository->findAll();
+        $pizzas = $repository->findAllWithIngredients();
         return $this->render('la_carte/lacarte.html.twig', [
             'pizzas' => $pizzas,
         ]);

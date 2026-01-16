@@ -28,6 +28,8 @@ final class AddPizzaController extends AbstractController
             $entityManager->flush();
 
             $this->addFlash('succes', 'Pizza ajouté avec succès !');
+
+            return $this->redirectToRoute('la_carte');
   
         }
         return $this->render('add_pizza/add_pizza.html.twig', [

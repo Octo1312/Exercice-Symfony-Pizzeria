@@ -16,6 +16,17 @@ class PizzaRepository extends ServiceEntityRepository
         parent::__construct($registry, Pizza::class);
     }
 
+    public function findAllWithIngredients(): array
+    {
+        return $this->createQueryBuilder('p')
+            ->leftJoin('p.ingredients', 'i')
+            ->addSelect('i')
+            ->leftJoin('p.pates', 'pa')
+            ->addSelect('pa')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Pizza[] Returns an array of Pizza objects
 //     */

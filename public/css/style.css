@@ -73,7 +73,11 @@ ul li a {
 }
 
 .pizzaform div input {
-    height: 50px;
+    padding: 1rem;
+}
+
+.pizzaform div select {
+    padding: 1rem;
 }
 
 .formbtn {
