@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="stylesheet" href="{{asset("css/style.css")}}">
+        {{ encore_entry_link_tags('app') }}
     </head>
     <body>
         <header>
@@ -14,6 +14,7 @@
 				<ul>
 					<li><a href="{{path("la_carte")}}">Accueil</a></li>
 					<li><a href="{{path("add_pizza")}}">Pizzas Builder</a></li>
+					<li><a href="{{path("register")}}">S'inscrire</a></li>
 				</ul>
 			</nav>
 		</header>
